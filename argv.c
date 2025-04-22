@@ -5,7 +5,10 @@
 #include <stdlib.h>
 #include "argv.h"
 
+
 #define argv_unused(v) (void)((v))
+#define argv_clamp(v, lo, hi) (((v) < (lo)) ? (lo) : ((v) > (hi)) ? (hi) : (v))
+
 
 int
 argv_init(argv_context_t* c) {
@@ -84,7 +87,6 @@ argv_double(argv_context_t* c, const char* name, const char* description, double
     return &(arg->value.as_double);
 }
 
-#define argv_clamp(v, lo, hi) ((v < lo) ? lo : (v > hi) ? hi : v)
 
 int*
 argv_boolean(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag) {
