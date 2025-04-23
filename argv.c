@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 #include "argv.h"
 
 
@@ -16,6 +17,7 @@ argv_init(argv_context_t* c) {
     return 0;
 }
 
+
 static
 argv_arg_t*
 argv_add_argument(argv_context_t* c) {
@@ -28,33 +30,106 @@ argv_add_argument(argv_context_t* c) {
 }
 
 
-char**
-argv_string(argv_context_t* c, const char* name, const char* description, const char* default_value, const char* short_flag, const char* long_flag) {
+static
+argv_arg_t*
+argv_add_argument_ex(argv_context_t* c, argv_argtype_t kind, const char* name, const char* description, const char* short_flag, const char* long_flag) {
     argv_arg_t* arg = argv_add_argument(c);
-    arg->kind = ARGV_STRING;
+    assert(arg);
+
+    arg->kind = kind;
     arg->name = name;
     arg->description = description;
     arg->short_flag = short_flag;
     arg->long_flag = long_flag;
+
+    return arg;
+}
+
+
+char**
+argv_string(argv_context_t* c, const char* name, const char* description, const char* default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_STRING, name, description, short_flag, long_flag);
     arg->default_value.as_string = (char*)default_value;
     arg->value.as_string = arg->default_value.as_string;
-
     return &arg->value.as_string;
 }
 
 
 int*
 argv_integer(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag) {
-    argv_arg_t* arg = argv_add_argument(c);
-    arg->kind = ARGV_INTEGER;
-    arg->name = name;
-    arg->description = description;
-    arg->short_flag = short_flag;
-    arg->long_flag = long_flag;
-    arg->default_value.as_integer = default_value;
+    return argv_i32(c, name, description, default_value, short_flag, long_flag);
+}
 
-    arg->value.as_integer = default_value;
-    return &(arg->value.as_integer);
+
+int64_t*
+argv_i64(argv_context_t* c, const char* name, const char* description, int64_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_I64, name, description, short_flag, long_flag);
+    arg->default_value.as_i64 = default_value;
+    arg->value.as_i64 = default_value;
+    return &(arg->value.as_i64);
+}
+
+
+int32_t*
+argv_i32(argv_context_t* c, const char* name, const char* description, int32_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_I32, name, description, short_flag, long_flag);
+    arg->default_value.as_i32 = default_value;
+    arg->value.as_i32 = default_value;
+    return &(arg->value.as_i32);
+}
+
+
+int16_t*
+argv_i16(argv_context_t* c, const char* name, const char* description, int16_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_I16, name, description, short_flag, long_flag);
+    arg->default_value.as_i16 = default_value;
+    arg->value.as_i16 = default_value;
+    return &(arg->value.as_i16);
+}
+
+
+int8_t*
+argv_i8(argv_context_t* c, const char* name, const char* description, int8_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_I8, name, description, short_flag, long_flag);
+    arg->default_value.as_i8 = default_value;
+    arg->value.as_i8 = default_value;
+    return &(arg->value.as_i8);
+}
+
+
+uint64_t*
+argv_u64(argv_context_t* c, const char* name, const char* description, uint64_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_U64, name, description, short_flag, long_flag);
+    arg->default_value.as_u64 = default_value;
+    arg->value.as_u64 = default_value;
+    return &(arg->value.as_u64);
+}
+
+
+uint32_t*
+argv_u32(argv_context_t* c, const char* name, const char* description, uint32_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_U32, name, description, short_flag, long_flag);
+    arg->default_value.as_u32 = default_value;
+    arg->value.as_u32 = default_value;
+    return &(arg->value.as_u32);
+}
+
+
+uint16_t*
+argv_u16(argv_context_t* c, const char* name, const char* description, uint16_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_U16, name, description, short_flag, long_flag);
+    arg->default_value.as_u16 = default_value;
+    arg->value.as_u16 = default_value;
+    return &(arg->value.as_u16);
+}
+
+
+uint8_t*
+argv_u8(argv_context_t* c, const char* name, const char* description, uint8_t default_value, const char* short_flag, const char* long_flag) {
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_U8, name, description, short_flag, long_flag);
+    arg->default_value.as_u8 = default_value;
+    arg->value.as_u8 = default_value;
+    return &(arg->value.as_u8);
 }
 
 
@@ -140,9 +215,221 @@ argv_handle_integer(argv_context_t* c, argv_arg_t* arg, const char* value) {
         c->last_error = EINVAL;
     }
 
-    arg->value.as_integer = v;
+    arg->value.as_i32 = v;
     return 1;
 }
+
+#define argv_inrange(v, lo, hi) (((lo) <= (v)) && ((v) <= (hi)))
+
+static
+int
+argv_handle_i64(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_i64] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    int64_t v = strtoll(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i64] error parsing i64 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    arg->value.as_i64 = v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_i32(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_i32] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    long long v = strtoll(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i32 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (!(argv_inrange(v, INT_MIN, INT_MAX))) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i32 value '%s': Out of range\n", value);
+        return 0;
+    }
+    arg->value.as_i32 = v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_i16(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_i16] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    long long v = strtoll(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i16 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (!(argv_inrange(v, SHRT_MIN, SHRT_MAX))) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i16 value '%s': Out of range\n", value);
+        return 0;
+    }
+    arg->value.as_i16 = (int16_t)v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_i8(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_i8] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    long long v = strtoll(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i8] error parsing i8 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (!(argv_inrange(v, CHAR_MIN, CHAR_MAX))) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i8] error parsing i8 value '%s': Out of range\n", value);
+        return 0;
+    }
+    arg->value.as_i16 = (int8_t)v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_u64(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_u64] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    unsigned long long v = strtoull(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u64] error parsing u64 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    arg->value.as_u64 = (uint64_t)v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_u32(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_u32] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    unsigned long long v = strtoull(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u32] error parsing u32 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (v > UINT_MAX) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u32] error parsing u32 value '%s': Out of range\n", value);
+        return 0;
+    }
+
+    arg->value.as_u32 = (uint32_t)v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_u16(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_u16] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    unsigned long long v = strtoull(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u16] error parsing u16 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (v > USHRT_MAX) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u16] error parsing u16 value '%s': Out of range\n", value);
+        return 0;
+    }
+
+    arg->value.as_u16 = (uint32_t)v;
+    return 1;
+}
+
+
+static
+int
+argv_handle_u8(argv_context_t* c, argv_arg_t* arg, const char* value) {
+    if (!value) {
+        fprintf(stderr, "[argv_handle_u8] value is NULL\n");
+        return 0;
+    }
+
+    errno = 0;
+    char* endptr = NULL;
+    unsigned long v = strtoul(value, &endptr, 10);
+    if (errno) {
+        c->last_error = errno;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u8] error parsing u8 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (v > UCHAR_MAX) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u8] error parsing u8 value '%s': Out of range\n", value);
+        return 0;
+    }
+
+    arg->value.as_u8 = (uint8_t)v;
+    return 1;
+}
+
+
 
 
 static
@@ -219,7 +506,7 @@ argv_handle_double(argv_context_t* c, argv_arg_t* arg, const char* value) {
 }
 
 
-int*
+int
 argv_handle_boolean(argv_context_t* c, argv_arg_t* arg) {
     assert(c);
     assert(arg);
@@ -231,7 +518,7 @@ argv_handle_boolean(argv_context_t* c, argv_arg_t* arg) {
     }
 
     arg->value.as_boolean = !arg->default_value.as_boolean;
-    return &arg->value.as_boolean;
+    return 1;
 }
 
 static
@@ -267,50 +554,106 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
         return 0;
     }
 
+    argv_arg_t* user_argument;
+    char* input_argument;
+
     for (int index=1; index<argc; ++index) {
-        const char* input = argv[index];
+        user_argument = NULL;
+        input_argument = NULL;
 
+        // find an argument that matches
         for (int arg=0; arg < c->arg_count; arg++) {
-            argv_arg_t* user_argument = &c->arguments[arg];
-
-            if (argv_arg_match_flags(user_argument, input)) {
-                switch(user_argument->kind) {
-                    case ARGV_BOOL: {
-                        argv_handle_boolean(c, user_argument);
-                        break;
-                    }
-                    case ARGV_INTEGER: {
-                        assert(index < (argc - 1) && "[argv_parse] flag requires an argument, but at the end of the argument list");
-                        char* input_argument = argv[++index];
-
-                        argv_handle_integer(c, user_argument, input_argument);
-                        break;
-                    }
-                    case ARGV_STRING: {
-                        assert(index < (argc - 1) && "[argv_parse] flag requires an argument, but at the end of the argument list");
-                        char* input_argument = argv[++index];
-                        argv_handle_string(c, user_argument, input_argument);
-                        break;
-                    }
-                    case ARGV_FLOAT: {
-                        assert(index < (argc - 1) && "[argv_parse] flag requires an argument, but at the end of the argument list");
-                        char* input_argument = argv[++index];
-                        argv_handle_float(c, user_argument, input_argument);
-                        break;
-                    }
-                    case ARGV_DOUBLE: {
-                        assert(index < (argc - 1) && "[argv_parse] flag requires an argument, but at the end of the argument list");
-                        char* input_argument = argv[++index];
-                        argv_handle_double(c, user_argument, input_argument);
-                        break;
-                    }
-                    case ARGV_TYPE_COUNT:
-                    default: {
-                        break;
-                    }
-                }
+            if (argv_arg_match_flags(&c->arguments[arg], argv[index])) {
+                user_argument = &c->arguments[arg];
+                break;
             }
         }
+
+        // If we did not find an option, skip
+        if (!user_argument) {
+            continue;
+        }
+
+        input_argument = NULL;
+        if (user_argument->kind != ARGV_BOOL) {
+            // this is an option that requires an argument, so check if we can look ahead and grab it
+            if (index >= (argc - 1)) {
+                fprintf(stderr, "[argv_parse] flag requires an argument, but at the end of the argument list\n");
+                return 0;
+            }
+            input_argument = argv[++index];
+        }
+
+        int rc = 1;
+        switch(user_argument->kind) {
+            case ARGV_BOOL: {
+                rc = argv_handle_boolean(c, user_argument);
+                break;
+            }
+
+            case ARGV_INTEGER: {
+                rc = argv_handle_integer(c, user_argument, input_argument);
+                break;
+            }
+
+            case ARGV_I64: {
+                argv_handle_i64(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_I32: {
+                rc = argv_handle_i32(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_I16: {
+                rc = argv_handle_i16(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_I8: {
+                rc = argv_handle_i8(c, user_argument, input_argument);
+                break;
+            }
+
+            case ARGV_U64: {
+                rc = argv_handle_u64(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_U32: {
+                rc = argv_handle_u32(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_U16: {
+                rc = argv_handle_u16(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_U8: {
+                rc = argv_handle_u8(c, user_argument, input_argument);
+                break;
+            }
+
+
+            case ARGV_STRING: {
+                rc = argv_handle_string(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_FLOAT: {
+                rc = argv_handle_float(c, user_argument, input_argument);
+                break;
+            }
+            case ARGV_DOUBLE: {
+                rc = argv_handle_double(c, user_argument, input_argument);
+                break;
+            }
+
+            case ARGV_TYPE_COUNT:
+            default: {
+                break;
+            }
+        }
+
+        if (!rc)  {
+            return 0;
+        }
+
     }
 
     return 1;

@@ -12,17 +12,33 @@ typedef enum argv_argtype {
     ARGV_FLOAT,
     ARGV_DOUBLE,
     ARGV_INTEGER,
+    ARGV_I64,
+    ARGV_I32,
+    ARGV_I16,
+    ARGV_I8,
+    ARGV_U64,
+    ARGV_U32,
+    ARGV_U16,
+    ARGV_U8,
     ARGV_STRING,
+
     ARGV_TYPE_COUNT
 } argv_argtype_t;
 
 
 union argv_value_t {
-    int    as_boolean;
-    float  as_float;
-    double as_double;
-    int    as_integer;
-    char*  as_string;
+    int      as_boolean;
+    float    as_float;
+    double   as_double;
+    int64_t  as_i64;
+    int32_t  as_i32;
+    int16_t  as_i16;
+    int8_t   as_i8;
+    uint64_t as_u64;
+    uint32_t as_u32;
+    uint16_t as_u16;
+    uint8_t  as_u8;
+    char*    as_string;
 };
 
 
@@ -70,6 +86,38 @@ argv_string(argv_context_t* c, const char* name, const char* description, const 
 
 int*
 argv_integer(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag);
+
+
+int64_t*
+argv_i64(argv_context_t* c, const char* name, const char* description, int64_t default_value, const char* short_flag, const char* long_flag);
+
+
+int32_t*
+argv_i32(argv_context_t* c, const char* name, const char* description, int32_t default_value, const char* short_flag, const char* long_flag);
+
+
+int16_t*
+argv_i16(argv_context_t* c, const char* name, const char* description, int16_t default_value, const char* short_flag, const char* long_flag);
+
+
+int8_t*
+argv_i8(argv_context_t* c, const char* name, const char* description, int8_t default_value, const char* short_flag, const char* long_flag);
+
+
+uint64_t*
+argv_u64(argv_context_t* c, const char* name, const char* description, uint64_t default_value, const char* short_flag, const char* long_flag);
+
+
+uint32_t*
+argv_u32(argv_context_t* c, const char* name, const char* description, uint32_t default_value, const char* short_flag, const char* long_flag);
+
+
+uint16_t*
+argv_u16(argv_context_t* c, const char* name, const char* description, uint16_t default_value, const char* short_flag, const char* long_flag);
+
+
+uint8_t*
+argv_u8(argv_context_t* c, const char* name, const char* description, uint8_t default_value, const char* short_flag, const char* long_flag);
 
 
 float*
