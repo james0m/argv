@@ -37,7 +37,7 @@ argv_string(argv_context_t* c, const char* name, const char* description, const 
     arg->short_flag = short_flag;
     arg->long_flag = long_flag;
     arg->default_value.as_string = (char*)default_value;
-    arg->value.as_string = NULL;
+    arg->value.as_string = arg->default_value.as_string;
 
     return &arg->value.as_string;
 }
