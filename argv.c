@@ -230,6 +230,24 @@ argv_handle_boolean(argv_context_t* c, argv_arg_t* arg) {
     return &arg->value.as_boolean;
 }
 
+static
+int
+argv_arg_match_short_flag(const argv_arg_t* arg, const char* value) {
+    return (value && arg->short_flag) ? strcmp(arg->long_flag, value) == 0 : 0;
+}
+
+static
+int
+argv_arg_match_long_flag(const argv_arg_t* arg, const char* value) {
+    return (value && arg->long_flag) ? strcmp(arg->long_flag, value) == 0 : 0;
+}
+
+static
+int
+argv_arg_match_flags(const argv_arg_t* arg, const char* value){
+    return argv_arg_match_short_flag(arg, value) || argv_arg_match_long_flag(arg, value);
+}
+
 
 int
 argv_parse(argv_context_t* c, int argc, char** argv) {
@@ -251,7 +269,7 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
         for (int arg=0; arg < c->arg_count; arg++) {
             argv_arg_t* user_argument = &c->arguments[arg];
 
-            if (strcmp(input, user_argument->short_flag) == 0 || strcmp(input, user_argument->long_flag) == 0) {
+            if (argv_arg_match_flags(user_argument, input)) {
                 switch(user_argument->kind) {
                     case ARGV_BOOL: {
                         argv_handle_boolean(c, user_argument);
