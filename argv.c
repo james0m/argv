@@ -135,14 +135,8 @@ argv_u8(argv_context_t* c, const char* name, const char* description, uint8_t de
 
 float*
 argv_float(argv_context_t* c, const char* name, const char* description, float default_value, const char* short_flag, const char* long_flag) {
-    argv_arg_t* arg = argv_add_argument(c);
-    arg->kind = ARGV_FLOAT;
-    arg->name = name;
-    arg->description = description;
-    arg->short_flag = short_flag;
-    arg->long_flag = long_flag;
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_FLOAT, name, description, short_flag, long_flag);
     arg->default_value.as_float = default_value;
-
     arg->value.as_float = default_value;
     return &(arg->value.as_float);
 }
@@ -150,14 +144,8 @@ argv_float(argv_context_t* c, const char* name, const char* description, float d
 
 double*
 argv_double(argv_context_t* c, const char* name, const char* description, double default_value, const char* short_flag, const char* long_flag) {
-    argv_arg_t* arg = argv_add_argument(c);
-    arg->kind = ARGV_DOUBLE;
-    arg->name = name;
-    arg->description = description;
-    arg->short_flag = short_flag;
-    arg->long_flag = long_flag;
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_DOUBLE, name, description, short_flag, long_flag);
     arg->default_value.as_double = default_value;
-
     arg->value.as_double = default_value;
     return &(arg->value.as_double);
 }
@@ -165,15 +153,9 @@ argv_double(argv_context_t* c, const char* name, const char* description, double
 
 int*
 argv_boolean(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag) {
-    argv_arg_t* arg = argv_add_argument(c);
-    arg->kind = ARGV_BOOL;
-    arg->name = name;
-    arg->description = description;
-    arg->short_flag = short_flag;
-    arg->long_flag = long_flag;
-
+    argv_arg_t* arg = argv_add_argument_ex(c, ARGV_BOOL, name, description, short_flag, long_flag);
     arg->default_value.as_boolean = argv_clamp(default_value, 0, 1);
-    arg->value.as_double = default_value;
+    arg->value.as_boolean = default_value;
 
     return &(arg->value.as_boolean);
 }
