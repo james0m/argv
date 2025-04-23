@@ -16,7 +16,7 @@ argv_init(argv_context_t* c) {
     return 0;
 }
 
-
+static
 argv_arg_t*
 argv_add_argument(argv_context_t* c) {
     assert((c->arg_count < ARGV_MAX_ARGUMENTS) && "[argv_add_argument] Maximum number of arguments reached");
@@ -104,6 +104,7 @@ argv_boolean(argv_context_t* c, const char* name, const char* description, int d
 }
 
 
+static
 int
 argv_handle_string(argv_context_t* c, argv_arg_t* arg, const char* value) {
     if (!value) {
@@ -117,6 +118,7 @@ argv_handle_string(argv_context_t* c, argv_arg_t* arg, const char* value) {
 }
 
 
+static
 int
 argv_handle_integer(argv_context_t* c, argv_arg_t* arg, const char* value) {
     if (!value) {
@@ -143,6 +145,7 @@ argv_handle_integer(argv_context_t* c, argv_arg_t* arg, const char* value) {
 }
 
 
+static
 int
 argv_handle_float(argv_context_t* c, argv_arg_t* arg, const char* value) {
     assert(c);
@@ -179,6 +182,7 @@ argv_handle_float(argv_context_t* c, argv_arg_t* arg, const char* value) {
 }
 
 
+static
 int
 argv_handle_double(argv_context_t* c, argv_arg_t* arg, const char* value) {
     assert(c);
