@@ -245,7 +245,7 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
         return 0;
     }
 
-    for (int index=0; index<argc; ++index) {
+    for (int index=1; index<argc; ++index) {
         const char* input = argv[index];
 
         for (int arg=0; arg < c->arg_count; arg++) {
