@@ -233,7 +233,7 @@ argv_handle_boolean(argv_context_t* c, argv_arg_t* arg) {
 static
 int
 argv_arg_match_short_flag(const argv_arg_t* arg, const char* value) {
-    return (value && arg->short_flag) ? strcmp(arg->long_flag, value) == 0 : 0;
+    return (value && arg->short_flag) ? strcmp(arg->short_flag, value) == 0 : 0;
 }
 
 static
