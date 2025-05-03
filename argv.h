@@ -134,3 +134,7 @@ argv_boolean(argv_context_t* c, const char* name, const char* description, int d
 
 int
 argv_parse(argv_context_t* c, int argc, char **argv);
+
+
+void
+argv_print_usage(const argv_context_t* c, FILE* stream);

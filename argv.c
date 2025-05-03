@@ -640,3 +640,30 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
 
     return 1;
 }
+
+
+
+void
+argv_print_usage(const argv_context_t* c, FILE* stream) {
+    fprintf(stream, "%s %s\n", c->program_name, c->arg_count ? "[OPTIONS]": "");
+    fprintf(stream, "OPTIONS: \n");
+
+    int short_width = 0;
+    int long_width = 0;
+    for (int i=0; i<c->arg_count; ++i) {
+        const argv_arg_t* arg = &c->arguments[i];
+        int len = (arg->short_flag) ? strlen(c->arguments[i].short_flag) : 6;
+        if (len > short_width) short_width = len;
+
+        len = (arg -> long_flag) ? strlen(c->arguments[i].long_flag) : 6;
+        if (c->arguments[i].long_flag) {
+            if (len > long_width) long_width = len;
+        }
+    }
+
+    printf("short_width: %d\n", short_width);
+    printf("long_width: %d\n", long_width);
+    for (int i=0; i<c->arg_count; ++i) {
+        fprintf(stream, "    %*s | %-*s : %s\n", short_width, c->arguments[i].short_flag, long_width, c->arguments[i].long_flag, c->arguments[i].description);
+    }
+}

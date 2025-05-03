@@ -46,7 +46,8 @@ int main(int argc, char **argv) {
     }
 
     if (*show_help) {
-        usage(NULL);
+        //usage(NULL);
+        argv_print_usage(&c, stderr);
         exit(0);
     }
 
