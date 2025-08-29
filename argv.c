@@ -523,6 +523,24 @@ argv_arg_match_flags(const argv_arg_t* arg, const char* value){
 
 
 int
+argv_has_error(const argv_context_t* args) {
+    return args->last_error != EXIT_SUCCESS;
+}
+
+
+const char*
+argv_get_error(const argv_context_t* args) {
+    return args->error_message;
+}
+
+
+int
+argv_get_error_code(const argv_context_t* args) {
+    return args->last_error;
+}
+
+
+int
 argv_parse(argv_context_t* c, int argc, char** argv) {
 
     if (!argc) {

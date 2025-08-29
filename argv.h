@@ -134,3 +134,13 @@ argv_boolean(argv_context_t* c, const char* name, const char* description, int d
 
 int
 argv_parse(argv_context_t* c, int argc, char **argv);
+
+
+int
+argv_has_error(const argv_context_t* args);
+
+const char*
+argv_get_error(const argv_context_t* args);
+
+int
+argv_get_error_code(const argv_context_t* args);
