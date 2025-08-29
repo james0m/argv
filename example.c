@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "argv.h"
 
 void
@@ -41,13 +40,13 @@ int main(int argc, char **argv) {
     int* show_help        = argv_boolean(&c, "show_help", "show usage info",                     0,    "-h", "--help");
 
     if (!argv_parse(&c, argc, argv)) {
-        usage(c.error_message);
+        usage(argv_get_error(&c));
         return -1;
     }
 
     if (*show_help) {
         usage(NULL);
-        exit(0);
+        return 0;
     }
 
     fprintf(stdout, "mybool: %s\n", *mybool ? "true" : "false");
