@@ -503,17 +503,20 @@ argv_handle_boolean(argv_context_t* c, argv_arg_t* arg) {
     return 1;
 }
 
+
 static
 int
 argv_arg_match_short_flag(const argv_arg_t* arg, const char* value) {
     return (value && arg->short_flag) ? strcmp(arg->short_flag, value) == 0 : 0;
 }
 
+
 static
 int
 argv_arg_match_long_flag(const argv_arg_t* arg, const char* value) {
     return (value && arg->long_flag) ? strcmp(arg->long_flag, value) == 0 : 0;
 }
+
 
 static
 int
@@ -581,6 +584,7 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
                 fprintf(stderr, "[argv_parse] flag requires an argument, but at the end of the argument list\n");
                 return 0;
             }
+
             input_argument = argv[++index];
         }
 
