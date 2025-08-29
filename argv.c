@@ -46,12 +46,12 @@ argv_add_argument_ex(argv_context_t* c, argv_argtype_t kind, const char* name, c
 }
 
 
-char**
+const char**
 argv_string(argv_context_t* c, const char* name, const char* description, const char* default_value, const char* short_flag, const char* long_flag) {
     argv_arg_t* arg = argv_add_argument_ex(c, ARGV_STRING, name, description, short_flag, long_flag);
     arg->default_value.as_string = (char*)default_value;
     arg->value.as_string = arg->default_value.as_string;
-    return &arg->value.as_string;
+    return (const char**) &arg->value.as_string;
 }
 
 

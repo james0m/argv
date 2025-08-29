@@ -80,7 +80,7 @@ int
 argv_init(argv_context_t* c);
 
 
-char**
+const char**
 argv_string(argv_context_t* c, const char* name, const char* description, const char* default_value, const char* short_flag, const char* long_flag);
 
 
