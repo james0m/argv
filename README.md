@@ -20,10 +20,20 @@ Once ```argv_parse()``` is run successfully, the pointers you declared will refe
 One important note: Strings, that is const char*, referenced from argv_string arguments will be raw string pointers directly from the shell,
 so these should be treated strictly as read-only in most cases. Copy them if you intend on mutating them.
 
+# Argument data types
+Argv supports most of the standard C primitive types, plus the bit-width specific datatypes found in stdint.h.
+Parsed values will be validated according to the specified data type, so a ```uint32_t``` requires a numeric value within the range of ```[0:UINT_MAX]```,
+```int32_t``` must be in ```[-INT_MIN:INT_MAX]```, and so on.
+
+
+Strings are the least constrained, and merely require a non-null value.
+
+Any validations that fail will be considered an error, and further parsing will be stopped.
 
 # Error handling
 If errors occur, the first one will stop any further processing. A short explanatory message and an error code will be stored on the argv context,
-which you can access using ```argv_get_error()``` and ```argv_get_error_code()```, respectively.
+which you can access using ```argv_get_error()``` and ```argv_get_error_code()```, respectively. You can also just grab them out of the context
+directly, but this is not guaranteed to remain the case.
 
 
 # Example
