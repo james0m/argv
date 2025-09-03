@@ -1,27 +1,17 @@
-# ARGV!!!!
+# ARGV!
 
-A simple command line argument parser for C and C++.
-
-
-# Usage
-Basic workflow is:
-
-1. Compile argv.h and argv.c along with your program.
-2. Intialize an ```argv_context_t``` instance using ```argv_init()```
-3. Declare arguments using ```argv_string()```, ```argv_integer()```, etc.
-4. Call ```argv_parse()``` and make sure it returns true
-5. Check for any errors
-6. Extract the obtained values from the pointers you created during argument declaration
+Command line argument parser + validator for C and C++. Provides a nice syntax for argument declaration and retrieval, similar to Go's flag library.
 
 
 Argv does not allocate memory, so you don't need to free anything. All the values are read from the shell argument list (ie. (int argc, char** argv)).
 Once ```argv_parse()``` is run successfully, the pointers you declared will refer to user's input values, or the defaults specified during declaration.
 
-One important note: Strings, that is const char*, referenced from argv_string arguments will be raw string pointers directly from the shell,
+One important note: Strings referenced from argv_string arguments will be raw string pointers directly from the shell,
 so these should be treated strictly as read-only in most cases. Copy them if you intend on mutating them.
 
 # Argument data types
-Argv supports most of the standard C primitive types, plus the bit-width specific datatypes found in stdint.h.
+
+Argv supports most of the standard C primitive types, plus the fixed-width specific integer datatypes found in stdint.h.
 Parsed values will be validated according to the specified data type, so a ```uint32_t``` requires a numeric value within the range of ```[0:UINT_MAX]```,
 ```int32_t``` must be in ```[-INT_MIN:INT_MAX]```, and so on.
 
@@ -31,14 +21,23 @@ Strings are the least constrained, and merely require a non-null value.
 Any validations that fail will be considered an error, and further parsing will be stopped.
 
 # Error handling
+
 If errors occur, the first one will stop any further processing. A short explanatory message and an error code will be stored on the argv context,
-which you can access using ```argv_get_error()``` and ```argv_get_error_code()```, respectively. You can also just grab them out of the context
-directly, but this is not guaranteed to remain the case.
+which you can access using ```argv_get_error()``` and ```argv_get_error_code()```, respectively. (Note: You can also just grab them out of the context
+directly, but this is not guaranteed to be stable.)
+
+
+# Caveat
+This is a fun experiment that ended up being useful for my own projects. I work on it when something comes up that I need or when I feel like it.
+
+## Known issues
+- Does not yet support positional arguments. Anything that doesn't map to a -t|--thing is ignored. This will be fixed.
+- Does not support '--'. This might be fixed.
+- Due to using the stdint.h/cstdint headers for fixed-width integers, argv requires C99 or C++11 at a minimum. I probably won't fix this.
 
 
 # Example
 ```
-#include <stdio.h>
 #include <stdlib.h>
 #include "argv.h"
 
@@ -83,7 +82,11 @@ int main(int argc, char **argv) {
     if (*mystring) {
         fprintf(stdout, "mystring: %s\n", *mystring);
     }
-    //... and so on
+
+    //...
+    //... and so on...
+    //...
+
     return 0;
 }
 
