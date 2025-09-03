@@ -1,11 +1,31 @@
-#pragma once
+#ifndef ARGV_H_INCLUDED_
+#define ARGV_H_INCLUDED_
 
+#ifdef __cplusplus
+#define ARGV_LANG_CXX 1
+#define ARGV_C_API extern "C" {
+#define ARGV_C_API_END }
+
+#else
+#define ARGV_LANG_C 1
+#define ARGV_C_API
+#define ARGV_C_API_END
+#endif
+
+#if ARGV_LANG_CXX
+#include <cstddef>
+#include <cstdint>
+
+#elif ARGV_LANG_C
 #include <stddef.h>
 #include <stdint.h>
+
+#endif
 
 
 #define ARGV_MAX_ARGUMENTS 256
 
+ARGV_C_API
 
 typedef enum argv_argtype {
     ARGV_BOOL,
@@ -144,3 +164,8 @@ argv_get_error(const argv_context_t* args);
 
 int
 argv_get_error_code(const argv_context_t* args);
+
+
+ARGV_C_API_END
+
+#endif // #ifndef ARGV_H_INCLUDED_

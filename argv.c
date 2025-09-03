@@ -1,15 +1,32 @@
+#include "argv.h"
+
+#if ARGV_LANG_CXX
+
 #include <assert.h>
 #include <errno.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
-#include "argv.h"
+
+#else //ARGV_LANG_C
+
+#include <assert.h>
+#include <errno.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+#endif
+
 
 
 #define argv_unused(v) (void)((v))
 #define argv_clamp(v, lo, hi) (((v) < (lo)) ? (lo) : ((v) > (hi)) ? (hi) : (v))
 
+
+ARGV_C_API
 
 int
 argv_init(argv_context_t* c) {
@@ -662,3 +679,6 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
 
     return 1;
 }
+
+
+ARGV_C_API_END
