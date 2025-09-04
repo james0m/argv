@@ -112,6 +112,18 @@ int*
 argv_integer(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag);
 
 
+float*
+argv_float(argv_context_t* c, const char* name, const char* description, float default_value, const char* short_flag, const char* long_flag);
+
+
+double*
+argv_double(argv_context_t* c, const char* name, const char* description, double default_value, const char* short_flag, const char* long_flag);
+
+
+int*
+argv_boolean(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag);
+
+
 int64_t*
 argv_i64(argv_context_t* c, const char* name, const char* description, int64_t default_value, const char* short_flag, const char* long_flag);
 
@@ -144,18 +156,6 @@ uint8_t*
 argv_u8(argv_context_t* c, const char* name, const char* description, uint8_t default_value, const char* short_flag, const char* long_flag);
 
 
-float*
-argv_float(argv_context_t* c, const char* name, const char* description, float default_value, const char* short_flag, const char* long_flag);
-
-
-double*
-argv_double(argv_context_t* c, const char* name, const char* description, double default_value, const char* short_flag, const char* long_flag);
-
-
-int*
-argv_boolean(argv_context_t* c, const char* name, const char* description, int default_value, const char* short_flag, const char* long_flag);
-
-
 int
 argv_parse(argv_context_t* c, int argc, char **argv);
 
@@ -163,19 +163,22 @@ argv_parse(argv_context_t* c, int argc, char **argv);
 int
 argv_has_error(const argv_context_t* args);
 
+
 const char*
 argv_get_error(const argv_context_t* args);
+
 
 int
 argv_get_error_code(const argv_context_t* args);
 
 
 int
-argv_has_positional_arguments(argv_context_t* c);
+argv_positional_argc(const argv_context_t* c);
 
 
 char**
-argv_get_positional_arguments(argv_context_t* c);
+argv_positional_argv(const argv_context_t* c);
+
 
 
 ARGV_C_API_END

@@ -573,16 +573,19 @@ argv_shift_to_end(int argc, char** argv, int index) {
 }
 
 
+
+
 int
-argv_has_positional_arguments(argv_context_t* c) {
-    return c->positional_count > 0;
+argv_positional_argc(const argv_context_t* c) {
+    return c->positional_count;
 }
 
 
 char**
-argv_get_positional_arguments(argv_context_t* c) {
-    return argv_has_positional_arguments(c) ? c->args + c->positional_start : NULL;
+argv_positional_argv(const argv_context_t* c) {
+    return (c->positional_count) ? c->args + c->positional_start : NULL;
 }
+
 
 #if 0
 void
