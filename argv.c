@@ -2,12 +2,12 @@
 
 #if ARGV_LANG_CXX
 
-#include <assert.h>
-#include <errno.h>
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <limits.h>
+#include <cassert>
+#include <cerrno>
+#include <cstring>
+#include <cstdio>
+#include <cstdlib>
+#include <climits>
 
 #else //ARGV_LANG_C
 
@@ -24,7 +24,7 @@
 
 #define argv_unused(v) (void)((v))
 #define argv_clamp(v, lo, hi) (((v) < (lo)) ? (lo) : ((v) > (hi)) ? (hi) : (v))
-
+#define argv_inrange(v, lo, hi) (((lo) <= (v)) && ((v) <= (hi)))
 
 ARGV_C_API
 
@@ -104,7 +104,7 @@ static int initialized = 0;
 static argv_context_t ctx;
 
 
-
+static
 int
 argv_init(argv_context_t* c) {
     memset(c, 0, sizeof(argv_context_t));
@@ -299,7 +299,7 @@ argv_handle_integer(argv_context_t* c, argv_arg_t* arg, const char* value) {
     return 1;
 }
 
-#define argv_inrange(v, lo, hi) (((lo) <= (v)) && ((v) <= (hi)))
+
 
 
 static
