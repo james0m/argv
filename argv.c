@@ -319,6 +319,11 @@ argv_handle_i64(argv_context_t* c, argv_arg_t* arg, const char* value) {
         return 0;
     }
 
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i64] error parsing i64 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
+    }
+
     arg->value.as_i64 = v;
     return 1;
 }
