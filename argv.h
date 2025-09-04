@@ -12,7 +12,6 @@
 #define ARGV_C_API_END
 #endif
 
-#define ARGV_FIXED_WIDTH_INTEGERS
 #if ARGV_LANG_CXX
 #include <cstddef>
 #include <cstdint>
