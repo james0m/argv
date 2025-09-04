@@ -560,6 +560,44 @@ argv_get_error_code(const argv_context_t* args) {
 }
 
 
+static
+void
+argv_shift_to_end(int argc, char** argv, int index) {
+    // take a temporary ref to the argument at index
+    // copy all the following arguments forward one slot
+    // insert the ref back in at the end;
+    char* tmp = argv[index];
+    void* res = memmove((void*)(argv + index), (void*)(argv + (index+1)), (argc - index) * sizeof(char*));
+    assert(res == (void*)(argv + index));
+    argv[argc-1] = tmp;
+}
+
+
+int
+argv_has_positional_arguments(argv_context_t* c) {
+    return c->positional_count > 0;
+}
+
+
+char**
+argv_get_positional_arguments(argv_context_t* c) {
+    return argv_has_positional_arguments(c) ? c->args + c->positional_start : NULL;
+}
+
+#if 0
+void
+print_argv_list(int N, char** argv) {
+    printf("[");
+    for (int i=0; i<N; ++i) {
+        printf("%s", argv[i]);
+        if (i < (N-1)) {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+#endif
+
 int
 argv_parse(argv_context_t* c, int argc, char** argv) {
 
@@ -567,7 +605,8 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
         fprintf(stderr, "[argv_parse] ERROR: argc is zero\n");
         return EINVAL;
     }
-
+    c->args = argv;
+    c->argc = argc;
     c->program_name = argv[0];
     if (!c->arg_count) {
         fprintf(stderr, "[argv_parse] no arguments are registered\n");
@@ -577,7 +616,8 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
     argv_arg_t* user_argument;
     char* input_argument;
 
-    for (int index=1; index<argc; ++index) {
+    int n = argc;
+    for (int index=1; index<n; ++index) {
         user_argument = NULL;
         input_argument = NULL;
 
@@ -589,8 +629,19 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
             }
         }
 
-        // If we did not find an option, skip
+        // If we did not find an option, treat this as a positional argument and shift it to the end of args
         if (!user_argument) {
+            argv_shift_to_end(argc, argv, index);
+            if (c->positional_count == 0) {
+                c->positional_start = argc-1;
+            } else {
+                c->positional_start -= 1;
+            }
+            c->positional_count++;
+
+            // index + 1 is now at this index, so our i<N range is one-fewer, but this index needs to be parsed again
+            index--;
+            n--;
             continue;
         }
 

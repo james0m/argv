@@ -97,5 +97,19 @@ int main(int argc, char **argv) {
     if (*myu8) {
         fprintf(stdout, "myu8: %d\n", *myu8);
     }
+
+    if (argv_has_positional_arguments(&c)) {
+        char** pos_args = argv_get_positional_arguments(&c);
+        int N = c.positional_count;
+        printf("positional arguments: ");
+        printf("[");
+        for (int i=0; i<N; ++i) {
+            printf("%s", pos_args[i]);
+            if (i < (N-1)) {
+                printf(", ");
+            }
+        }
+        printf("]\n");
+    }
     return 0;
 }
