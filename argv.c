@@ -259,6 +259,12 @@ argv_handle_i32(argv_context_t* c, argv_arg_t* arg, const char* value) {
         return 0;
     }
 
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i32 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
+        return 0;
+    }
+
     if (!(argv_inrange(v, INT_MIN, INT_MAX))) {
         c->last_error = ERANGE;
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i32 value '%s': Out of range\n", value);
@@ -282,15 +288,23 @@ argv_handle_i16(argv_context_t* c, argv_arg_t* arg, const char* value) {
     long long v = strtoll(value, &endptr, 10);
     if (errno) {
         c->last_error = errno;
-        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i16 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i16] error parsing i16 value '%s': %s(%d)\n", value, strerror(errno), errno);
         return 0;
     }
 
-    if (!(argv_inrange(v, SHRT_MIN, SHRT_MAX))) {
-        c->last_error = ERANGE;
-        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i32] error parsing i16 value '%s': Out of range\n", value);
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i16] error parsing i16 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
         return 0;
     }
+
+
+    if (!(argv_inrange(v, SHRT_MIN, SHRT_MAX))) {
+        c->last_error = ERANGE;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i16] error parsing i16 value '%s': Out of range\n", value);
+        return 0;
+    }
+
     arg->value.as_i16 = (int16_t)v;
     return 1;
 }
@@ -310,6 +324,12 @@ argv_handle_i8(argv_context_t* c, argv_arg_t* arg, const char* value) {
     if (errno) {
         c->last_error = errno;
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i8] error parsing i8 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i8] error parsing i8 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
         return 0;
     }
 
@@ -340,6 +360,12 @@ argv_handle_u64(argv_context_t* c, argv_arg_t* arg, const char* value) {
         return 0;
     }
 
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u64] error parsing u64 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
+        return 0;
+    }
+
     arg->value.as_u64 = (uint64_t)v;
     return 1;
 }
@@ -359,6 +385,12 @@ argv_handle_u32(argv_context_t* c, argv_arg_t* arg, const char* value) {
     if (errno) {
         c->last_error = errno;
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u32] error parsing u32 value '%s': %s(%d)\n", value, strerror(errno), errno);
+        return 0;
+    }
+
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u32] error parsing u32 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
         return 0;
     }
 
@@ -390,6 +422,12 @@ argv_handle_u16(argv_context_t* c, argv_arg_t* arg, const char* value) {
         return 0;
     }
 
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u16] error parsing u16 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
+        return 0;
+    }
+
     if (v > USHRT_MAX) {
         c->last_error = ERANGE;
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u16] error parsing u16 value '%s': Out of range\n", value);
@@ -417,6 +455,13 @@ argv_handle_u8(argv_context_t* c, argv_arg_t* arg, const char* value) {
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u8] error parsing u8 value '%s': %s(%d)\n", value, strerror(errno), errno);
         return 0;
     }
+
+    if (endptr && *endptr != 0) {
+        c->last_error = EINVAL;
+        snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_u8] error parsing u8 value '%s': %s(%d)\n", value, strerror(EINVAL), EINVAL);
+        return 0;
+    }
+
 
     if (v > UCHAR_MAX) {
         c->last_error = ERANGE;
