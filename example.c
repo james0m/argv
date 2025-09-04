@@ -32,29 +32,27 @@ print_argv(int argc, char **argv) {
 
 int main(int argc, char **argv) {
 
-    argv_context_t c;
-    argv_init(&c);
 
-    const char** mystring = argv_string(&c,  "mystring",  "a string value for example",          NULL, "-a", "--mystring");
-    int*   myinteger      = argv_integer(&c, "myinteger", "an integer value for example",        0,    "-i", "--myinteger");
-    float* myfloat        = argv_float(&c,   "myfloat",   "a float32 value for example",         0.0f, "-f", "--myfloat");
-    double* mydub         = argv_double(&c,  "mydub",     "a dub-precision value for example",   0.0f, "-d", "--mydub");
-    int* mybool           = argv_boolean(&c, "mybool",    "its either on or off and always set", 0,    "-b", "--mybool");
+    const char** mystring = argv_string("mystring",  "a string value for example",          NULL, "-a", "--mystring");
+    int*   myinteger      = argv_integer("myinteger", "an integer value for example",        0,    "-i", "--myinteger");
+    float* myfloat        = argv_float("myfloat",   "a float32 value for example",         0.0f, "-f", "--myfloat");
+    double* mydub         = argv_double("mydub",     "a dub-precision value for example",   0.0f, "-d", "--mydub");
+    int* mybool           = argv_boolean("mybool",    "its either on or off and always set", 0,    "-b", "--mybool");
 
-    int64_t* myi64        = argv_i64(&c,     "myi64",     "a 64-bit signed int",                 0,   NULL, "--i64");
-    int32_t* myi32        = argv_i32(&c,     "myi32",     "a 32-bit signed int",                 0,   NULL, "--i32");
-    int16_t* myi16        = argv_i16(&c,     "myi16",     "a 16-bit signed int",                 0,   NULL, "--i16");
-    int8_t* myi8          = argv_i8(&c,      "myi8",     "an 8-bit signed int",                  0,   NULL, "--i8");
+    int64_t* myi64        = argv_i64("myi64",     "a 64-bit signed int",                 0,   NULL, "--i64");
+    int32_t* myi32        = argv_i32("myi32",     "a 32-bit signed int",                 0,   NULL, "--i32");
+    int16_t* myi16        = argv_i16("myi16",     "a 16-bit signed int",                 0,   NULL, "--i16");
+    int8_t* myi8          = argv_i8 ("myi8",     "an 8-bit signed int",                  0,   NULL, "--i8");
 
-    uint64_t* myu64       = argv_u64(&c,     "myu32",     "a 32-bit unsigned int",               0,   NULL, "--u64");
-    uint32_t* myu32       = argv_u32(&c,     "myu32",     "a 32-bit unsigned int",               0,   NULL, "--u32");
-    uint16_t* myu16       = argv_u16(&c,     "myu16",     "a 16-bit unsigned int",               0,   NULL, "--u16");
-    uint8_t* myu8         = argv_u8(&c,      "myu8",     "an 8-bit unsigned int",                0,   NULL, "--u8");
+    uint64_t* myu64       = argv_u64("myu32",     "a 32-bit unsigned int",               0,   NULL, "--u64");
+    uint32_t* myu32       = argv_u32("myu32",     "a 32-bit unsigned int",               0,   NULL, "--u32");
+    uint16_t* myu16       = argv_u16("myu16",     "a 16-bit unsigned int",               0,   NULL, "--u16");
+    uint8_t* myu8         = argv_u8("myu8",     "an 8-bit unsigned int",                0,   NULL, "--u8");
 
-    int* show_help        = argv_boolean(&c, "show_help", "show usage info",                     0,    "-h", "--help");
+    int* show_help        = argv_boolean("show_help", "show usage info",                     0,    "-h", "--help");
 
-    if (!argv_parse(&c, argc, argv)) {
-        usage(argv_get_error(&c));
+    if (!argv_parse(argc, argv)) {
+        usage(argv_get_error());
         return -1;
     }
 
@@ -114,8 +112,7 @@ int main(int argc, char **argv) {
 
     int pos_N = 0;
     char** pos_argv = NULL;
-    argv_remaining(&c, &pos_N, &pos_argv);
-
+    argv_remaining(&pos_N, &pos_argv);
 
     printf("remaining arguments: ");
     print_argv(pos_N, pos_argv);
