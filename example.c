@@ -16,6 +16,20 @@ usage(const char* message) {
     fprintf(stderr, "-h | --help      : Show help info and exit\n ");
 }
 
+
+void
+print_argv(int argc, char **argv) {
+    printf("[");
+    for (int i=0; i<argc; ++i) {
+        printf("%s", argv[i]);
+        if (i < (argc-1)) {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+
+
 int main(int argc, char **argv) {
 
     argv_context_t c;
@@ -98,19 +112,15 @@ int main(int argc, char **argv) {
         fprintf(stdout, "myu8: %d\n", *myu8);
     }
 
-    int pos_N = argv_positional_argc(&c);
-    if (pos_N) {
-        char** pos_argv = argv_positional_argv(&c);
+    int pos_N = 0;
+    char** pos_argv = NULL;
+    argv_remaining(&c, &pos_N, &pos_argv);
 
-        printf("positional arguments: ");
-        printf("[");
-        for (int i=0; i<pos_N; ++i) {
-            printf("%s", pos_argv[i]);
-            if (i < (pos_N-1)) {
-                printf(", ");
-            }
-        }
-        printf("]\n");
-    }
+
+    printf("remaining arguments: ");
+    print_argv(pos_N, pos_argv);
+
+    printf("all arguments:" );
+    print_argv(argc, argv);
     return 0;
 }

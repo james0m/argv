@@ -573,17 +573,15 @@ argv_shift_to_end(int argc, char** argv, int index) {
 }
 
 
-
-
 int
-argv_positional_argc(const argv_context_t* c) {
-    return c->positional_count;
-}
-
-
-char**
-argv_positional_argv(const argv_context_t* c) {
-    return (c->positional_count) ? c->args + c->positional_start : NULL;
+argv_remaining(const argv_context_t* ctx, int* rargc, char*** rargv) {
+    *rargc = 0;
+    *rargv = NULL;
+    if (ctx->remaining_count) {
+        *rargc = ctx->remaining_count;
+        *rargv = ctx->args + ctx->remaining_start;
+    }
+    return ctx->remaining_count;
 }
 
 
@@ -635,12 +633,12 @@ argv_parse(argv_context_t* c, int argc, char** argv) {
         // If we did not find an option, treat this as a positional argument and shift it to the end of args
         if (!user_argument) {
             argv_shift_to_end(argc, argv, index);
-            if (c->positional_count == 0) {
-                c->positional_start = argc-1;
+            if (c->remaining_count == 0) {
+                c->remaining_start = argc-1;
             } else {
-                c->positional_start -= 1;
+                c->remaining_start -= 1;
             }
-            c->positional_count++;
+            c->remaining_count++;
 
             // index + 1 is now at this index, so our i<N range is one-fewer, but this index needs to be parsed again
             index--;

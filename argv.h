@@ -93,8 +93,8 @@ struct argv_context_t {
     int    argc;
     int arg_count;
     argv_arg_t arguments[ARGV_MAX_ARGUMENTS];
-    int positional_start;
-    int positional_count;
+    int remaining_start;
+    int remaining_count;
     int last_error;
     char error_message[1024];
 };
@@ -173,11 +173,9 @@ argv_get_error_code(const argv_context_t* args);
 
 
 int
-argv_positional_argc(const argv_context_t* c);
+argv_remaining(const argv_context_t* c, int* argc, char*** argv);
 
 
-char**
-argv_positional_argv(const argv_context_t* c);
 
 
 
