@@ -425,7 +425,7 @@ argv_handle_i8(argv_context_t* c, argv_arg_t* arg, const char* value) {
         snprintf(c->error_message, sizeof(c->error_message), "[argv_handle_i8] error parsing i8 value '%s': Out of range\n", value);
         return 0;
     }
-    arg->value.as_i16 = (int8_t)v;
+    arg->value.as_i8 = (int8_t)v;
     return 1;
 }
 
@@ -521,7 +521,7 @@ argv_handle_u16(argv_context_t* c, argv_arg_t* arg, const char* value) {
         return 0;
     }
 
-    arg->value.as_u16 = (uint32_t)v;
+    arg->value.as_u16 = (uint16_t)v;
     return 1;
 }
 
